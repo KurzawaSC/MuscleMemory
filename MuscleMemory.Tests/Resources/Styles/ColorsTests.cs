@@ -31,6 +31,9 @@ public sealed class ColorsTests
     private const string AndroidFolder = "Android";
     private const string AndroidColorsFileName = "colors.xml";
     private const string AndroidNameAttribute = "name";
+    private const string AppProjectFileName = "MuscleMemory.csproj";
+    private const string SplashScreenItem = "MauiSplashScreen";
+    private const string ColorAttribute = "Color";
 
     private static readonly XNamespace XamlNamespace = "http://schemas.microsoft.com/winfx/2009/xaml";
 
@@ -38,7 +41,7 @@ public sealed class ColorsTests
 
     private static readonly string[] Themes = [LightSuffix, DarkSuffix];
 
-    private static readonly string[] AndroidPrimaryColors = ["colorPrimary", "colorPrimaryDark", "colorAccent"];
+    private static readonly string[] AndroidPrimaryColors = ["colorPrimary", "colorPrimaryDark", "colorAccent", "splash_background"];
 
     private static readonly Dictionary<string, string> AndroidValuesFolders = new()
     {
@@ -164,6 +167,17 @@ public sealed class ColorsTests
     public void AndroidPrimaryColor_InEachTheme_MatchesPrimary(string name, string theme)
     {
         Assert.Equal(Roles.Value[Primary + theme], LoadAndroidColors(theme)[name]);
+    }
+
+    [Fact]
+    public void SplashScreenImage_Color_IsTransparent()
+    {
+        var color = XDocument.Load(RepositoryFiles.PathOf(RepositoryFiles.AppProjectFolder, AppProjectFileName))
+            .Descendants(SplashScreenItem)
+            .Single()
+            .Attribute(ColorAttribute)!.Value;
+
+        Assert.Equal(Colors.Transparent, Color.Parse(color));
     }
 
     private static double ContrastRatio(Color foreground, Color background)

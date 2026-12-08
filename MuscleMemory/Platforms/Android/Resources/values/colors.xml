@@ -3,4 +3,5 @@
 	<color name="colorPrimary">#D91F1F</color>
 	<color name="colorPrimaryDark">#D91F1F</color>
 	<color name="colorAccent">#D91F1F</color>
+	<color name="splash_background">#D91F1F</color>
 </resources>
