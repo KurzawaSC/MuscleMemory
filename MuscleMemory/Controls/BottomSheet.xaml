@@ -23,7 +23,7 @@
                     Padding="{markup:Gutter Top=12, Bottom=24}"
                     StrokeThickness="0"
                     BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
-                    Shadow="{StaticResource SheetShadow}">
+                    Shadow="{AppThemeBinding Light={StaticResource SheetShadowLight}, Dark={StaticResource SheetShadowDark}}">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="{StaticResource SheetRadius}" />
                 </Border.StrokeShape>

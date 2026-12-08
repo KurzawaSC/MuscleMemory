@@ -15,7 +15,7 @@
     <Border Padding="16"
             StrokeThickness="0"
             BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
-            Shadow="{StaticResource CardShadow}">
+            Shadow="{AppThemeBinding Light={StaticResource CardShadowLight}, Dark={StaticResource CardShadowDark}}">
         <Border.StrokeShape>
             <RoundRectangle CornerRadius="{StaticResource BannerRadius}" />
         </Border.StrokeShape>

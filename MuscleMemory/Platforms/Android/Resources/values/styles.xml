@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<style name="MuscleMemory.SplashTheme" parent="Maui.SplashTheme" />
+	<style name="MuscleMemory.SplashTheme" parent="Maui.SplashTheme">
+		<item name="android:windowBackground">@drawable/splash_window</item>
+	</style>
 </resources>
