@@ -78,6 +78,9 @@
     <Color x:Key="RestPanelEndLight">#A92222</Color>
     <Color x:Key="RestPanelEndDark">#A92222</Color>
 
+    <Color x:Key="OnRestPanelLight">#FFFFFF</Color>
+    <Color x:Key="OnRestPanelDark">#FFFFFF</Color>
+
     <Color x:Key="OnRestPanelSubtleLight">#1FFFFFFF</Color>
     <Color x:Key="OnRestPanelSubtleDark">#1FFFFFFF</Color>
 
