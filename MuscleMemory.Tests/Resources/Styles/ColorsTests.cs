@@ -27,12 +27,24 @@ public sealed class ColorsTests
     private const string ResourcesFolder = "Resources";
     private const string StylesFolder = "Styles";
     private const string ColorsFileName = "Colors.xaml";
+    private const string PlatformsFolder = "Platforms";
+    private const string AndroidFolder = "Android";
+    private const string AndroidColorsFileName = "colors.xml";
+    private const string AndroidNameAttribute = "name";
 
     private static readonly XNamespace XamlNamespace = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     private static readonly Lazy<IReadOnlyDictionary<string, Color>> Roles = new(LoadRoles);
 
     private static readonly string[] Themes = [LightSuffix, DarkSuffix];
+
+    private static readonly string[] AndroidPrimaryColors = ["colorPrimary", "colorPrimaryDark", "colorAccent"];
+
+    private static readonly Dictionary<string, string> AndroidValuesFolders = new()
+    {
+        [LightSuffix] = "values",
+        [DarkSuffix] = "values-night",
+    };
 
     private static readonly RenderedPair[] RenderedPairs =
     [
@@ -112,6 +124,23 @@ public sealed class ColorsTests
         }
     }
 
+    public static TheoryData<string, string> AndroidPrimaryColorsInBothThemes
+    {
+        get
+        {
+            var data = new TheoryData<string, string>();
+            foreach (var theme in Themes)
+            {
+                foreach (var name in AndroidPrimaryColors)
+                {
+                    data.Add(name, theme);
+                }
+            }
+
+            return data;
+        }
+    }
+
     [Theory]
     [MemberData(nameof(MutedTextSurfaces))]
     public void InkMuted_OnEverySurfaceBehindMutedText_ReachesTextContrast(string surface, string theme)
@@ -130,6 +159,13 @@ public sealed class ColorsTests
         Assert.True(ratio >= minimum, $"{element}: {foreground}{theme} on {background}{theme} is {ratio:0.00}:1, below {minimum}:1.");
     }
 
+    [Theory]
+    [MemberData(nameof(AndroidPrimaryColorsInBothThemes))]
+    public void AndroidPrimaryColor_InEachTheme_MatchesPrimary(string name, string theme)
+    {
+        Assert.Equal(Roles.Value[Primary + theme], LoadAndroidColors(theme)[name]);
+    }
+
     private static double ContrastRatio(Color foreground, Color background)
     {
         var lighter = Math.Max(foreground.RelativeLuminance(), background.RelativeLuminance());
@@ -141,6 +177,11 @@ public sealed class ColorsTests
         XDocument.Load(RepositoryFiles.PathOf(RepositoryFiles.AppProjectFolder, ResourcesFolder, StylesFolder, ColorsFileName))
             .Root!.Elements()
             .ToDictionary(element => (string)element.Attribute(XamlNamespace + KeyAttribute)!, element => Color.FromArgb(element.Value));
+
+    private static Dictionary<string, Color> LoadAndroidColors(string theme) =>
+        XDocument.Load(RepositoryFiles.PathOf(RepositoryFiles.AppProjectFolder, PlatformsFolder, AndroidFolder, ResourcesFolder, AndroidValuesFolders[theme], AndroidColorsFileName))
+            .Root!.Elements()
+            .ToDictionary(element => (string)element.Attribute(AndroidNameAttribute)!, element => Color.FromArgb(element.Value));
 
     private sealed record RenderedPair(string Element, string Foreground, string Background, double Minimum);
 }
