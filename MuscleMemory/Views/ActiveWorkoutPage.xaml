@@ -145,12 +145,12 @@
                             <Grid WidthRequest="150" HeightRequest="150">
                                 <controls:RestRing Progress="{Binding Rest.Progress}"
                                                    Thickness="13"
-                                                   ProgressColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
-                                                   TrackColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                                                   ProgressColor="{AppThemeBinding Light={StaticResource OnRestPanelLight}, Dark={StaticResource OnRestPanelDark}}"
+                                                   TrackColor="{AppThemeBinding Light={StaticResource OnRestPanelLight}, Dark={StaticResource OnRestPanelDark}}" />
                                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
                                     <Label Style="{StaticResource CompactTimerLabel}"
                                            Text="{Binding Rest.TimerText}"
-                                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnRestPanelLight}, Dark={StaticResource OnRestPanelDark}}"
                                            HorizontalTextAlignment="Center" />
                                     <Label Style="{StaticResource CaptionLabel}"
                                            Text="{Binding Rest.TotalText}"
