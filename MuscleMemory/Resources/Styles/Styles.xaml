@@ -41,48 +41,103 @@
     <x:Single x:Key="FabShadowOpacityLight">0.38</x:Single>
     <x:Single x:Key="FabShadowOpacityDark">0.4</x:Single>
 
-    <Shadow x:Key="CardShadow"
+    <LinearGradientBrush x:Key="RestPanelBackgroundLight" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{StaticResource RestPanelStartLight}" />
+        <GradientStop Offset="1" Color="{StaticResource RestPanelEndLight}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="RestPanelBackgroundDark" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{StaticResource RestPanelStartDark}" />
+        <GradientStop Offset="1" Color="{StaticResource RestPanelEndDark}" />
+    </LinearGradientBrush>
+
+    <Shadow x:Key="CardShadowLight"
             Offset="0,1"
             Radius="2"
-            Opacity="{AppThemeBinding Light={StaticResource CardShadowOpacityLight}, Dark={StaticResource CardShadowOpacityDark}}">
+            Opacity="{StaticResource CardShadowOpacityLight}">
         <Shadow.Brush>
-            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource ShadowLight}, Dark={StaticResource ShadowDark}}" />
+            <SolidColorBrush Color="{StaticResource ShadowLight}" />
         </Shadow.Brush>
     </Shadow>
 
-    <Shadow x:Key="SheetShadow"
+    <Shadow x:Key="CardShadowDark"
+            Offset="0,1"
+            Radius="2"
+            Opacity="{StaticResource CardShadowOpacityDark}">
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource ShadowDark}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="SheetShadowLight"
             Offset="0,-10"
             Radius="40"
-            Opacity="{AppThemeBinding Light={StaticResource SheetShadowOpacityLight}, Dark={StaticResource SheetShadowOpacityDark}}">
+            Opacity="{StaticResource SheetShadowOpacityLight}">
         <Shadow.Brush>
-            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource ShadowLight}, Dark={StaticResource ShadowDark}}" />
+            <SolidColorBrush Color="{StaticResource ShadowLight}" />
         </Shadow.Brush>
     </Shadow>
 
-    <Shadow x:Key="RestPanelShadow"
+    <Shadow x:Key="SheetShadowDark"
+            Offset="0,-10"
+            Radius="40"
+            Opacity="{StaticResource SheetShadowOpacityDark}">
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource ShadowDark}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="RestPanelShadowLight"
             Offset="0,14"
             Radius="30"
-            Opacity="{AppThemeBinding Light={StaticResource RestPanelShadowOpacityLight}, Dark={StaticResource RestPanelShadowOpacityDark}}">
+            Opacity="{StaticResource RestPanelShadowOpacityLight}">
         <Shadow.Brush>
-            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource ShadowLight}, Dark={StaticResource ShadowDark}}" />
+            <SolidColorBrush Color="{StaticResource ShadowLight}" />
         </Shadow.Brush>
     </Shadow>
 
-    <Shadow x:Key="PrimaryButtonShadow"
+    <Shadow x:Key="RestPanelShadowDark"
+            Offset="0,14"
+            Radius="30"
+            Opacity="{StaticResource RestPanelShadowOpacityDark}">
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource ShadowDark}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="PrimaryButtonShadowLight"
             Offset="0,6"
             Radius="16"
-            Opacity="{AppThemeBinding Light={StaticResource PrimaryButtonShadowOpacityLight}, Dark={StaticResource PrimaryButtonShadowOpacityDark}}">
+            Opacity="{StaticResource PrimaryButtonShadowOpacityLight}">
         <Shadow.Brush>
-            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            <SolidColorBrush Color="{StaticResource PrimaryLight}" />
         </Shadow.Brush>
     </Shadow>
 
-    <Shadow x:Key="FabShadow"
+    <Shadow x:Key="PrimaryButtonShadowDark"
+            Offset="0,6"
+            Radius="16"
+            Opacity="{StaticResource PrimaryButtonShadowOpacityDark}">
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource PrimaryDark}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="FabShadowLight"
             Offset="0,8"
             Radius="20"
-            Opacity="{AppThemeBinding Light={StaticResource FabShadowOpacityLight}, Dark={StaticResource FabShadowOpacityDark}}">
+            Opacity="{StaticResource FabShadowOpacityLight}">
         <Shadow.Brush>
-            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            <SolidColorBrush Color="{StaticResource PrimaryLight}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="FabShadowDark"
+            Offset="0,8"
+            Radius="20"
+            Opacity="{StaticResource FabShadowOpacityDark}">
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource PrimaryDark}" />
         </Shadow.Brush>
     </Shadow>
 
@@ -212,7 +267,7 @@
         <Setter Property="StrokeThickness" Value="0" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
         <Setter Property="Padding" Value="16" />
-        <Setter Property="Shadow" Value="{StaticResource CardShadow}" />
+        <Setter Property="Shadow" Value="{AppThemeBinding Light={StaticResource CardShadowLight}, Dark={StaticResource CardShadowDark}}" />
         <Setter Property="StrokeShape">
             <Setter.Value>
                 <RoundRectangle CornerRadius="{StaticResource CardRadius}" />
@@ -241,7 +296,7 @@
         <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
         <Setter Property="FontSize" Value="17" />
         <Setter Property="HeightRequest" Value="{StaticResource LargeButtonHeight}" />
-        <Setter Property="Shadow" Value="{StaticResource PrimaryButtonShadow}" />
+        <Setter Property="Shadow" Value="{AppThemeBinding Light={StaticResource PrimaryButtonShadowLight}, Dark={StaticResource PrimaryButtonShadowDark}}" />
         <Style.Triggers>
             <Trigger TargetType="controls:TappableButton" Property="IsEnabled" Value="False">
                 <Setter Property="FillColor" Value="{AppThemeBinding Light={StaticResource DisabledFillLight}, Dark={StaticResource DisabledFillDark}}" />
@@ -279,7 +334,7 @@
         <Setter Property="Padding" Value="20" />
         <Setter Property="Margin" Value="24" />
         <Setter Property="VerticalOptions" Value="Center" />
-        <Setter Property="Shadow" Value="{StaticResource SheetShadow}" />
+        <Setter Property="Shadow" Value="{AppThemeBinding Light={StaticResource SheetShadowLight}, Dark={StaticResource SheetShadowDark}}" />
         <Setter Property="StrokeShape">
             <Setter.Value>
                 <RoundRectangle CornerRadius="{StaticResource DialogRadius}" />
@@ -289,16 +344,9 @@
 
     <Style x:Key="RestPanel" TargetType="Border">
         <Setter Property="StrokeThickness" Value="0" />
-        <Setter Property="Background">
-            <Setter.Value>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Offset="0" Color="{AppThemeBinding Light={StaticResource RestPanelStartLight}, Dark={StaticResource RestPanelStartDark}}" />
-                    <GradientStop Offset="1" Color="{AppThemeBinding Light={StaticResource RestPanelEndLight}, Dark={StaticResource RestPanelEndDark}}" />
-                </LinearGradientBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource RestPanelBackgroundLight}, Dark={StaticResource RestPanelBackgroundDark}}" />
         <Setter Property="Padding" Value="22" />
-        <Setter Property="Shadow" Value="{StaticResource RestPanelShadow}" />
+        <Setter Property="Shadow" Value="{AppThemeBinding Light={StaticResource RestPanelShadowLight}, Dark={StaticResource RestPanelShadowDark}}" />
         <Setter Property="StrokeShape">
             <Setter.Value>
                 <RoundRectangle CornerRadius="{StaticResource RestPanelRadius}" />

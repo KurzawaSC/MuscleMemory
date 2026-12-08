@@ -16,7 +16,7 @@
 
     <Border BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
             StrokeThickness="0"
-            Shadow="{StaticResource FabShadow}">
+            Shadow="{AppThemeBinding Light={StaticResource FabShadowLight}, Dark={StaticResource FabShadowDark}}">
         <Border.StrokeShape>
             <RoundRectangle CornerRadius="{StaticResource FabRadius}" />
         </Border.StrokeShape>
